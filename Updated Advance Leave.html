@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VECV Advance Leave Planning</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:0;
+}
+
+.banner{
+    background:#003366;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.logo{
+    height:80px;
+    margin-bottom:10px;
+}
+
+.container{
+    max-width:700px;
+    margin:30px auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    color:#003366;
+}
+
+label{
+    font-weight:bold;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#003366;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0055a5;
+}
+
+.success{
+    color:green;
+    text-align:center;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="banner">
+
+    <!--https://tse4.mm.bing.net/th/id/OIP.xyx9K1_I4GiW9LH_nTSeiQHaBI?cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3-->
+    <img src="https://www.motorindiaonline.in/wp-content/uploads/2015/06/VE-Commercial-Vehicles-logo.jpg"
+         class="logo">
+
+    <h1>VE Commercial Vehicles</h1>
+    <h3>Advance Leave Planning System</h3>
+
+</div>
+
+<div class="container">
+
+<h2>Leave Request Form</h2>
+
+<form id="leaveForm">
+
+<label>Employee ID</label>
+<input type="text" id="empid" required>
+
+<label>Employee Name</label>
+<input type="text" id="empname" required>
+
+<label>Department</label>
+<select id="department" required>
+<option value="">Select</option>
+<option>CHASSIS Z-1</option>
+<option>CHASSIS Z-2</option>
+<option>CHASSIS Z-3</option>
+</select>
+
+<label>Leave From</label>
+<input type="date" id="fromdate" required>
+
+<label>Leave To</label>
+<input type="date" id="todate" required>
+
+<label>Reason</label>
+<textarea id="reason"></textarea>
+
+<button type="submit">
+Submit Leave Plan
+</button>
+
+</form>
+
+<p class="success" id="msg"></p>
+
+</div>
+
+<script>
+
+const scriptURL =
+"https://script.google.com/macros/s/AKfycbxEXqx5Roc1Q-csTp5Qj_b0En5DlI49p4AVF9XEPwJhypVaxOsi6k1wheLXrmDjK4lExQ/exec";
+
+document.getElementById("leaveForm")
+.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let data = {
+empid: document.getElementById("empid").value,
+empname: document.getElementById("empname").value,
+department: document.getElementById("department").value,
+fromdate: document.getElementById("fromdate").value,
+todate: document.getElementById("todate").value,
+reason: document.getElementById("reason").value
+};
+
+fetch(scriptURL,{
+method:"POST",
+body:JSON.stringify(data)
+})
+.then(res=>res.text())
+.then(()=>{
+document.getElementById("msg").innerHTML =
+"Leave submitted successfully!";
+document.getElementById("leaveForm").reset();
+});
+
+});
+
+</script>
+
+</body>
+</html>
